@@ -30,11 +30,11 @@ func ExecuteRotationSequence(move string, currentPosition int) int {
 	dir := move[0]
 	steps, _ := strconv.Atoi(move[1:]) // convert rest to int
 
-	if dir == 'R' {
+	switch dir {
+	case 'R':
 		position = (position + steps) % 100
-	} else if dir == 'L' {
+	case 'L':
 		position = (position - steps) % 100
-
 		// Go's % can be negative; fix that
 		if position < 0 {
 			position += 100
