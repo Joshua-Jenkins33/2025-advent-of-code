@@ -32,13 +32,13 @@ func MoveRight(pos, steps int) (int, int) {
 
 func MoveLeft(pos, steps int) (int, int) {
 	passes := 0
-	if steps > 100 {
-		passes = (steps / 100)
-	} else if steps > pos {
-		passes++
-	} else if steps == pos {
-		passes++
+
+	if pos == 0 {
+		passes = steps / 100
+	} else if steps >= pos {
+		passes = 1 + (steps-pos)/100
 	}
+
 	pos = ((pos-steps)%100 + 100) % 100
 	return pos, passes
 }

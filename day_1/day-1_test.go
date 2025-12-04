@@ -40,6 +40,20 @@ func TestMoveRight(t *testing.T) {
 			wantPos:    0,
 			wantPasses: 2,
 		},
+		{
+			name:       "right wrap at boundary",
+			pos:        99,
+			steps:      1,
+			wantPos:    0,
+			wantPasses: 1,
+		},
+		{
+			name:       "right multiple wraps",
+			pos:        60,
+			steps:      140,
+			wantPos:    0,
+			wantPasses: 2,
+		},
 	}
 
 	for _, tc := range tests {
@@ -96,7 +110,7 @@ func TestMoveLeft(t *testing.T) {
 			wantPasses: 4,
 		},
 		{
-			name:       "large move multiple wraps starting at 1",
+			name:       "large move multiple wraps starting at 0 (222)",
 			pos:        0,
 			steps:      222,
 			wantPos:    78,
@@ -108,6 +122,27 @@ func TestMoveLeft(t *testing.T) {
 			steps:      200,
 			wantPos:    0,
 			wantPasses: 2,
+		},
+		{
+			name:       "three wraps from mid dial",
+			pos:        50,
+			steps:      250,
+			wantPos:    0,
+			wantPasses: 3,
+		},
+		{
+			name:       "two wraps from high position",
+			pos:        75,
+			steps:      175,
+			wantPos:    0,
+			wantPasses: 2,
+		},
+		{
+			name:       "wrap and stop away from zero",
+			pos:        80,
+			steps:      140,
+			wantPos:    40,
+			wantPasses: 1,
 		},
 	}
 
